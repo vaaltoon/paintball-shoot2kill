@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paintball Shoot2Kill — Rezervo tani</title>
+  <meta name="description" content="Paintball në Gjakovë. Paketa për grupe, ditëlindje dhe turne. Rezervo në WhatsApp." />
+  <meta name="theme-color" content="#0b0e14" />
+
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --card:#111726;
+      --muted:#93a4c7;
+      --text:#eef3ff;
+      --accent:#ff2d2d;
+      --accent2:#ffd23a;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 18px 40px rgba(0,0,0,.45);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 15% 0%, rgba(255,45,45,.18), transparent 60%),
+        radial-gradient(800px 480px at 85% 20%, rgba(255,210,58,.12), transparent 55%),
+        linear-gradient(180deg, #070910, var(--bg));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,14,20,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .navin{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;background:var(--accent);
+      box-shadow:0 0 0 5px rgba(255,45,45,.15);
+    }
+    .menu{display:flex; gap:14px; align-items:center; color:var(--muted); font-weight:600; font-size:14px;}
+    .menu a{padding:8px 10px;border-radius:12px}
+    .menu a:hover{background:rgba(255,255,255,.05); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; border:1px solid var(--line); padding:12px 14px; border-radius:14px;
+      font-weight:800; letter-spacing:.2px;
+      background:rgba(255,255,255,.04);
+      transition:.15s transform, .15s background, .15s border;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.06); border-color: rgba(255,255,255,.16);}
+    .btn.primary{
+      border-color:rgba(255,45,45,.55);
+      background: linear-gradient(180deg, rgba(255,45,45,.95), rgba(255,45,45,.78));
+      box-shadow: 0 18px 45px rgba(255,45,45,.18);
+    }
+    .btn.primary:hover{background: linear-gradient(180deg, rgba(255,45,45,1), rgba(255,45,45,.82));}
+    .btn.small{padding:10px 12px; font-size:14px; border-radius:12px;}
+    .hero{
+      padding:54px 0 26px;
+      position:relative;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(17,23,38,.9), rgba(17,23,38,.62));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroL{padding:26px;}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      color:rgba(255,255,255,.85);
+      font-weight:800;
+      letter-spacing:.5px;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+    .pill{
+      padding:7px 10px; border-radius:999px;
+      border:1px solid rgba(255,45,45,.35);
+      background: rgba(255,45,45,.10);
+      color: rgba(255,255,255,.92);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height:1.02;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.55;
+      max-width: 54ch;
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+    .facts{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:10px; margin-top:18px;
+    }
+    .fact{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 12px;
+      background: rgba(255,255,255,.03);
+    }
+    .fact b{display:block; font-size:13px;}
+    .fact span{color:var(--muted); font-size:12px;}
+    .heroR{
+      position:relative;
+      min-height: 360px;
+      display:flex;
+      align-items:stretch;
+    }
+    .media{
+      position:relative;
+      width:100%;
+      background:
+        radial-gradient(900px 420px at 30% 30%, rgba(255,45,45,.22), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+    .mediaInner{
+      position:absolute; inset:0;
+      padding:18px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .mediaCard{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(11,14,20,.50);
+      padding:14px;
+    }
+    .mediaCard h3{margin:0 0 6px; font-size:14px;}
+    .mediaCard p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.45;}
+    .badgeRow{display:flex; gap:10px; flex-wrap:wrap;}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:12px;
+      color: rgba(255,255,255,.92);
+    }
+    .badge i{
+      width:8px;height:8px;border-radius:999px;background: var(--accent2);
+      box-shadow: 0 0 0 5px rgba(255,210,58,.12);
+      display:inline-block;
+    }
+
+    section{padding:22px 0;}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin: 10px 0 14px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.4px;
+    }
+    .sectionTitle p{margin:0; color:var(--muted); font-size:14px; max-width:60ch;}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(17,23,38,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 12px 25px rgba(0,0,0,.25);
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:800;
+      color: rgba(255,255,255,.92);
+      border:1px solid rgba(255,45,45,.35);
+      background: rgba(255,45,45,.10);
+      padding:6px 10px; border-radius:999px;
+      margin-bottom:10px;
+    }
+    .price{
+      font-size:22px; font-weight:900; letter-spacing:-.4px; margin:6px 0;
+    }
+    .card ul{
+      margin:10px 0 0; padding:0; list-style:none; color:var(--muted); font-size:13px; line-height:1.5;
+    }
+    .card li{padding:7px 0; border-top:1px dashed rgba(255,255,255,.10);}
+    .card li:first-child{border-top:none;}
+    .cardActions{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;}
+
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .stepNum{
+      width:34px;height:34px;border-radius:12px;
+      display:inline-flex; align-items:center; justify-content:center;
+      font-weight:900;
+      background: rgba(255,45,45,.12);
+      border:1px solid rgba(255,45,45,.32);
+      margin-bottom:10px;
+    }
+    .step p{margin:0;color:var(--muted); font-size:13px; line-height:1.55;}
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap:14px;
+    }
+    .ph{
+      height: 320px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        radial-gradient(900px 420px at 30% 30%, rgba(255,210,58,.12), transparent 60%);
+      position:relative;
+      overflow:hidden;
+    }
+    .ph small{
+      position:absolute; left:14px; bottom:14px;
+      color:rgba(255,255,255,.85);
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.12);
+      padding:8px 10px; border-radius:12px;
+      font-weight:800;
+    }
+    .ph2{
+      height: 153px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,45,45,.14), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .reviews{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:14px;
+    }
+    .review b{display:block; margin-bottom:6px;}
+    .review span{color:var(--muted); font-size:12px;}
+    .review p{margin:10px 0 0; color:rgba(255,255,255,.92); font-size:13px; line-height:1.5;}
+
+    .ctaBand{
+      margin-top:8px;
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,45,45,.28);
+      background: radial-gradient(700px 220px at 30% 20%, rgba(255,45,45,.22), transparent 60%),
+                  linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .ctaBand h3{margin:0; font-size:18px; letter-spacing:-.3px;}
+    .ctaBand p{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.5; max-width:60ch;}
+
+    .footer{
+      padding:26px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footgrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .footgrid a{color:rgba(255,255,255,.85)}
+    .footgrid a:hover{color:var(--text)}
+    .muted{color:var(--muted)}
+    .hr{height:1px;background:var(--line); margin:14px 0;}
+    .note{font-size:12px;color:rgba(147,164,199,.9)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr;}
+      .facts{grid-template-columns: repeat(3,1fr);}
+      .cards, .steps, .reviews{grid-template-columns: 1fr;}
+      .gallery{grid-template-columns: 1fr;}
+      .ph{height:260px}
+      .menu{display:none}
+      .footgrid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOP / NAV -->
+  <div class="nav">
+    <div class="wrap">
+      <div class="navin">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Paintball <span style="color:var(--accent)">Shoot2Kill</span></span>
+        </div>
+
+        <div class="menu">
+          <a href="#paketat">Paketa</a>
+          <a href="#si">Si funksionon</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+
+        <a class="btn small primary" id="ctaTop" href="#" rel="noopener">Rezervo në WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div class="panel heroL">
+          <div class="kicker">
+            <span class="pill">Escape January.</span>
+            <span class="muted">Paintball • Adrenalinë • Grup</span>
+          </div>
+
+          <h1>Rezervo betejën e radhës — <span style="color:var(--accent)">sot</span>.</h1>
+          <p class="sub">
+            Lojë ekipore, strategji dhe adrenalinë reale në fushë.
+            Perfekt për shoqëri, ditëlindje dhe evente.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn primary" id="ctaHero" href="#" rel="noopener">Rezervo tani</a>
+            <a class="btn" href="#paketat">Shiko paketat</a>
+            <a class="btn" href="#kontakt">Pyet në WhatsApp</a>
+          </div>
+
+          <div class="facts">
+            <div class="fact"><b>⏱ 60–90 min</b><span>Kohë loje (varësisht pakos)</span></div>
+            <div class="fact"><b>👥 Për grupe</b><span>Shokë, klasë, ekip pune</span></div>
+            <div class="fact"><b>🛡 Pajisje + Instruktor</b><span>Siguri & udhëzim në fillim</span></div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="note">*Ndrysho çmimet/paketat sipas ofertës tënde. CTA dërgon direkt në WhatsApp.</div>
+        </div>
+
+        <div class="panel heroR">
+          <div class="media">
+            <div class="mediaInner">
+              <div class="badgeRow">
+                <span class="badge"><i></i> Gjakovë</span>
+                <span class="badge"><i style="background:var(--accent)"></i> Evente & Ditëlindje</span>
+                <span class="badge"><i style="background:#6ee7ff"></i> Turne / Team battle</span>
+              </div>
+
+              <div class="mediaCard">
+                <h3>Çka po kërkon dikush që vjen nga Instagram?</h3>
+                <p>Çmim të qartë, orar, dhe një buton “Rezervo”. Kjo faqe është ndërtu për atë.</p>
+              </div>
+
+              <div class="mediaCard">
+                <h3>Oferta e shpejtë</h3>
+                <p><b style="color:rgba(255,255,255,.95)">Sot & vikend:</b> rezervim me WhatsApp — konfirmim në 1 minutë.</p>
+              </div>
+
+              <div class="mediaCard">
+                <h3>Siguria</h3>
+                <p>Briefing para lojës, maskë, jelek, dhe rregulla të qarta në fushë.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- PACKAGES -->
+  <section id="paketat">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Paketa & Çmime</h2>
+          <p>Zgjedhe paketën. Pastaj klik “Rezervo” — krejt shkon në WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="tag">Basic</div>
+          <div class="price">€— / person</div>
+          <ul>
+            <li>⏱ 60 min lojë</li>
+            <li>🛡 Pajisje + instruksion</li>
+            <li>👥 Ideal për 6–10 lojtarë</li>
+          </ul>
+          <div class="cardActions">
+            <a class="btn primary small wa-book" data-pack="Basic" href="#">Rezervo Basic</a>
+            <a class="btn small" href="#si">Si funksionon</a>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(255,45,45,.28)">
+          <div class="tag">Më e kërkuara</div>
+          <div class="price">€— / person</div>
+          <ul>
+            <li>⏱ 90 min lojë</li>
+            <li>🎯 Skenare team vs team</li>
+            <li>👥 Ideal për 10–16 lojtarë</li>
+          </ul>
+          <div class="cardActions">
+            <a class="btn primary small wa-book" data-pack="Team Battle" href="#">Rezervo Team Battle</a>
+            <a class="btn small" href="#galeria">Shiko fushën</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tag">Birthday / Event</div>
+          <div class="price">Nga €—</div>
+          <ul>
+            <li>🎉 Organizim për grup</li>
+            <li>📸 Foto/Video (opsionale)</li>
+            <li>🕒 Orar sipas marrëveshjes</li>
+          </ul>
+          <div class="cardActions">
+            <a class="btn primary small wa-book" data-pack="Birthday/Event" href="#">Rezervo Event</a>
+            <a class="btn small" href="#kontakt">Kontakt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctaBand">
+        <div>
+          <h3>Do një ofertë për grup?</h3>
+          <p>Shkruaj numrin e lojtarëve + datën. Ta kthejmë përgjigjen shpejt.</p>
+        </div>
+        <a class="btn primary" id="ctaBand" href="#" rel="noopener">Kërko ofertë në WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="si">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Si funksionon</h2>
+          <p>3 hapa. Pa komplikime. Rezervimi bëhet për 30 sekonda.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="card step">
+          <div class="stepNum">1</div>
+          <b>Zgjedh paketën</b>
+          <p>Basic / Team Battle / Event — zgjedh atë që të përshtatet.</p>
+        </div>
+        <div class="card step">
+          <div class="stepNum">2</div>
+          <b>Zgjedh datën & orën</b>
+          <p>Na shkruan në WhatsApp: data + ora + sa persona.</p>
+        </div>
+        <div class="card step">
+          <div class="stepNum">3</div>
+          <b>Vjen & luan</b>
+          <p>Briefing, pajisje, rregulla — pastaj fillon loja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Galeria</h2>
+          <p>Vendos fotot e tua reale këtu (nga fushat, ekipet, droni).</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="ph panel">
+          <small>Foto/Video HERO (zëvendëso këtë placeholder)</small>
+        </div>
+        <div style="display:grid; gap:14px;">
+          <div class="ph2 panel"></div>
+          <div class="ph2 panel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section>
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Çka thonë lojtarët</h2>
+          <p>Vendos 3–6 review reale (Google/IG). Kjo rrit rezervimet.</p>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <div class="card review">
+          <b>★★★★★</b>
+          <span>“Shumë organizim, adrenalinë e pastër.”</span>
+          <p>Grupi jonë u kënaq. Pajisjet në rregull dhe instruktori super.</p>
+        </div>
+        <div class="card review">
+          <b>★★★★★</b>
+          <span>“Perfekt për ditëlindje.”</span>
+          <p>E bëmë eventin këtu — ambient, lojë, dhe foto top.</p>
+        </div>
+        <div class="card review">
+          <b>★★★★★</b>
+          <span>“Team battle ishte brutal.”</span>
+          <p>Skenaret dhe fusha e bënë lojën shumë reale. Kthehemi prapë.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Kontakt & Lokacion</h2>
+          <p>Butoni poshtë dërgon direkt në WhatsApp. Harta hapet në Google Maps.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <b>WhatsApp</b>
+          <p class="muted" style="margin:8px 0 14px;">Rezervime të shpejta: dërgo datën, orën dhe numrin e lojtarëve.</p>
+          <a class="btn primary" id="ctaContact" href="#" rel="noopener">Hap WhatsApp</a>
+        </div>
+
+        <div class="card">
+          <b>Orari</b>
+          <p class="muted" style="margin:8px 0 0;">Sipas rezervimit</p>
+          <p class="muted" style="margin:8px 0 14px;">(Shkruaj për slotet e lira sot/vikend)</p>
+          <a class="btn" href="#paketat">Shiko paketat</a>
+        </div>
+
+        <div class="card">
+          <b>Harta</b>
+          <p class="muted" style="margin:8px 0 14px;">Zëvendëso linkun me lokacionin tënd në Google Maps.</p>
+          <a class="btn" id="mapsLink" href="#" target="_blank" rel="noopener">Hap Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footgrid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <span class="dot"></span>
+            <span>Paintball <span style="color:var(--accent)">Shoot2Kill</span></span>
+          </div>
+          <div class="muted">Promo landing page — e ndërtuar për rezervime.</div>
+        </div>
+        <div>
+          <b style="color:rgba(255,255,255,.9)">Links</b>
+          <div style="margin-top:8px; display:grid; gap:8px;">
+            <a href="#paketat">Paketa</a>
+            <a href="#si">Si funksionon</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#kontakt">Kontakt</a>
+          </div>
+        </div>
+        <div>
+          <b style="color:rgba(255,255,255,.9)">Shënim</b>
+          <div class="muted" style="margin-top:8px;">
+            Vendos fotot reale. CTA = WhatsApp. Mos e komplikoj.
+          </div>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div class="muted">© <span id="year"></span> Paintball Shoot2Kill</div>
+    </div>
+  </footer>
+
+  <script>
+    // ✅ Ndrysho këto dy vlera dhe je gati.
+    const WHATSAPP_NUMBER = "const WHATSAPP_NUMBER = "38345533355";"; // p.sh. 38344xxxxxxx (pa +, pa 0)
+    const GOOGLE_MAPS_URL = "const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/7TiAcSQDK8uXcRXm7?g_st=ic";"; // zëvendëso me linkun tënd real
+
+    const baseMsg = "Përshëndetje! Dua me rezervu paintball.%0A";
+    const defaultMsg = baseMsg + "Data: ____%0AOra: ____%0ALojtarë: ____%0APaketa: ____";
+    const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+    // Hook up CTA buttons
+    const setHref = (id, msg) => {
+      const el = document.getElementById(id);
+      if (el) el.href = waUrl(msg);
+    };
+
+    setHref("ctaTop", defaultMsg);
+    setHref("ctaHero", defaultMsg);
+    setHref("ctaBand", baseMsg + "Dua ofertë për grup.%0ALojtarë: ____%0AData: ____%0AOra: ____");
+    setHref("ctaContact", defaultMsg);
+
+    // Booking buttons per pack
+    document.querySelectorAll(".wa-book").forEach(btn => {
+      const pack = btn.getAttribute("data-pack") || "____";
+      const msg = baseMsg + `Data: ____%0AOra: ____%0ALojtarë: ____%0APaketa: ${encodeURIComponent(pack)}`;
+      btn.href = waUrl(msg);
+      btn.rel = "noopener";
+    });
+
+    // Maps link
+    const maps = document.getElementById("mapsLink");
+    if (maps) maps.href = GOOGLE_MAPS_URL;
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
